@@ -91,7 +91,7 @@ def plutopay_webhook():
     try:
         event = webhook.construct_event(
             request.get_data(as_text=True),
-            request.headers.get("PlutoPay-Signature", ""),
+            request.headers.get("X-PlutoPay-Signature", ""),
             os.environ["PLUTOPAY_WEBHOOK_SECRET"],
         )
     except ValueError:
